@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ética y Responsabilidad Social · UNAD 106019</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Variables y base ===== */
+:root{--bg:#FAF8F5;--s1:#F3EDE4;--s2:#EAE2D5;--tx:#221F1D;--t2:#5C554E;--ac:#8C7259;--gd:#B3987D;--bd:rgba(140,114,89,.18);--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.75 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}h3{font-size:1.5rem;margin-bottom:.5rem}
+p{color:var(--t2)}a{color:var(--ac)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.sub{font-size:1.05rem;margin:.4rem 0 1.6rem}
+.blk{margin:3rem 0}
+/* ===== Botones píldora de cristal ===== */
+.pill{font:600 .85rem 'Plus Jakarta Sans',sans-serif;border-radius:9999px;border:1px solid var(--bd);background:rgba(243,237,228,.65);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 6px 20px rgba(140,114,89,.12),inset 0 1px 0 rgba(255,255,255,.75);padding:.6rem 1.2rem;color:var(--tx);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .35s var(--e),box-shadow .35s var(--e),color .35s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(140,114,89,.22),inset 0 1px 0 #fff}
+.pill:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* ===== Pestañas con indicador deslizante ===== */
+.tabs{position:relative;display:flex;gap:.3rem;padding:.35rem;border-radius:9999px;background:rgba(243,237,228,.55);border:1px solid var(--bd);overflow-x:auto;scrollbar-width:none;max-width:100%;width:fit-content}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .pill{position:relative;z-index:1;background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;white-space:nowrap}
+.tabs .pill:hover{transform:none;box-shadow:none}
+.tabs .pill.on{color:#fff}
+.sl{position:absolute;top:.35rem;bottom:.35rem;left:0;width:0;border-radius:9999px;background:linear-gradient(135deg,var(--ac),var(--gd));box-shadow:0 6px 16px rgba(140,114,89,.35);transition:transform .5s var(--e),width .5s var(--e)}
+/* ===== Navbar y hero ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem;flex-wrap:wrap}
+.brand{font-weight:600;font-size:.78rem;letter-spacing:.12em;color:var(--ac)}
+.hero{padding:3.5rem 0 2.5rem;background:radial-gradient(900px 300px at 80% 0,var(--s2),transparent),linear-gradient(var(--s1),var(--bg));border-bottom:1px solid var(--bd)}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);margin:.9rem 0;max-width:820px}
+.hero p{max-width:720px;margin-bottom:1.5rem}
+/* ===== Paneles ===== */
+.pn{display:none}
+.pn.on{display:block;animation:in .65s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+main{padding:2.5rem 0 3rem}
+.prose p{margin:0 0 1.1rem;color:var(--tx);text-align:justify;hyphens:auto}
+.prose{max-width:760px;border-left:2px solid var(--gd);padding-left:1.4rem}
+/* ===== Tarjetas ===== */
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:1.5rem;transition:transform .4s var(--e),box-shadow .4s var(--e)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(140,114,89,.15)}
+.card h3{font-size:1.35rem}.card ul{padding-left:1.1rem;color:var(--t2)}.card li{margin:.35rem 0}
+.num{font:600 2.3rem 'Cormorant Garamond',serif;color:var(--ac);line-height:1.1}
+.rsv{border:1.5px dashed var(--ac);border-radius:20px;padding:2rem;text-align:center;background:rgba(243,237,228,.4)}
+.rsv p{margin-bottom:1rem}
+.quote{background:var(--s2);border-radius:24px;padding:2rem 2.2rem;position:relative;margin-top:2.5rem}
+.quote::before{content:"“";font:700 5rem/1 'Cormorant Garamond',serif;color:var(--gd);position:absolute;top:.4rem;left:1rem;opacity:.6}
+.quote p{font:italic 500 1.3rem/1.55 'Cormorant Garamond',serif;color:var(--tx);padding-left:2rem}
+/* ===== Figuras y Lightbox ===== */
+.fig{background:var(--s1);border:1px solid var(--bd);border-radius:22px;padding:1rem;margin:1.2rem 0;text-align:center}
+.fig img{max-width:100%;border-radius:14px;cursor:zoom-in;display:block;margin:0 auto}
+.fig figcaption{font-size:.85rem;color:var(--t2);margin:.8rem 0}
+.miss{border:1.5px dashed var(--gd);border-radius:14px;padding:2.2rem 1rem;color:var(--t2);font-size:.9rem}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(34,31,29,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:1rem;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .4s var(--e)}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:96vw;max-height:80vh;border-radius:12px;transform:scale(.94);transition:transform .5s var(--e)}
+#lb.on img{transform:none}
+/* ===== Cuadros comparativos ===== */
+.mxc .tabs{margin-bottom:1rem}
+.mxw{overflow-x:auto;border:1px solid var(--bd);border-radius:20px;background:var(--s1)}
+table.mx{border-collapse:collapse;width:100%}
+.mx th,.mx td{padding:1rem 1.1rem;text-align:left;vertical-align:top;font-size:.92rem;border-bottom:1px solid var(--bd);transition:background .3s}
+.mx thead th{background:var(--s2);font:600 1.15rem 'Cormorant Garamond',serif}
+.mx tbody th{width:150px;color:var(--ac);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.mx td{color:var(--tx)}.mx tr:last-child>*{border-bottom:0}
+.mx tbody tr:hover td,.mx tbody tr:hover th{background:rgba(179,152,125,.16)}
+.mx td:hover{background:rgba(179,152,125,.28)!important}
+@media(max-width:720px){
+.mx thead{display:none}.mx,.mx tbody,.mx tr,.mx th,.mx td{display:block;width:100%!important}
+.mx td::before{content:attr(data-l);display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.mx tr{border-bottom:1px solid var(--bd)}.mx th,.mx td{border:0}}
+/* ===== Acordeón, footer y referencias ===== */
+details.acc{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:1rem 1.3rem;margin:1rem 0}
+details.acc summary{cursor:pointer;font-weight:600;color:var(--ac)}
+details.acc ol{margin:.8rem 0 .2rem 1.2rem;color:var(--t2)}
+footer{background:var(--s1);border-top:1px solid var(--bd);padding:2.5rem 0}
+footer .row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+#refs{display:none;margin-top:1.8rem}#refs.on{display:block;animation:in .6s var(--e)}
+.ref{padding-left:2rem;text-indent:-2rem;font-size:.88rem;margin-bottom:.7rem;word-break:break-word}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR FIJA ===== -->
+<header class="nav"><div class="wrap">
+  <span class="brand">UNAD · ECACEN · 106019</span>
+  <nav class="tabs" data-scope="main" aria-label="Secciones principales"><span class="sl"></span>
+    <button class="pill on" data-go="p1">Responsabilidad ética</button>
+    <button class="pill" data-go="p2">Siara Hernández Romero</button>
+    <button class="pill" data-go="p3">Análisis del Estudio de Caso</button>
+    <button class="pill" data-go="p4">Recomendaciones</button>
+  </nav>
+</div></header>
+
+<!-- ===== HERO ===== -->
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Universidad Nacional Abierta y a Distancia (UNAD) · Escuela de Ciencias Administrativas, Contables, Económicas y de Negocios (ECACEN) · Contaduría Pública</span>
+  <h1>Ética y Responsabilidad Social para la Gestión de las Organizaciones</h1>
+  <p>Portafolio digital de aprendizajes, análisis normativo y estudio de caso sobre el ejercicio ético del Contador Público (Curso 106019 – Grupo 106019_24).</p>
+  <!-- ENLACE PÚBLICO DE GOOGLE DRIVE (los demás botones .drive copian este href) -->
+  <a class="pill" id="driveMain" href="https://drive.google.com/drive/folders/1r0vp5ptvtRuuWQCLAoI5qHmXcbJG3UpI" target="_blank" rel="noopener">Documentos de la actividad completa</a>
+</div></section>
+
+<main><div class="wrap">
+
+<!-- ===== PESTAÑA 1 ===== -->
+<section class="pn on" id="p1" data-pn="main">
+  <span class="eyebrow">Responsabilidad ética</span>
+  <h2>La ética como fundamento de la fe pública y la responsabilidad contable</h2>
+  <p class="sub">Reflexión sobre la importancia de la ética en el ejercicio profesional del Contador Público</p>
+  <div class="prose">
+    <p>La ética constituye el pilar fundamental sobre el cual se sustenta el ejercicio de la Contaduría Pública, ya que la labor del profesional contable trasciende el simple registro técnico de operaciones financieras. En Colombia, la Ley 43 de 1990 otorga al contador público la facultad de dar fe pública sobre los hechos propios del ámbito de su profesión, lo que implica que su firma y sus dictámenes poseen presunción de legalidad y veracidad ante el Estado, los inversionistas, las organizaciones y la sociedad en general. Esta atribución convierte la integridad moral en una exigencia inseparable de la competencia técnica.</p>
+    <p>Cuando un contador público actúa bajo principios éticos sólidos —como la objetividad, la independencia mental, la confidencialidad y la responsabilidad—, garantiza que los estados financieros reflejen de manera fiel la realidad económica de las organizaciones. Esta transparencia resulta indispensable para la toma de decisiones acertadas, la asignación eficiente de recursos, el cumplimiento tributario justo y la estabilidad de los mercados. Por el contrario, cuando el profesional cede ante presiones administrativas, conflictos de interés o incentivos ilícitos para maquillar cifras, ocultar pasivos o avalar operaciones sin soporte real, se quiebra la confianza pública y se generan consecuencias devastadoras que afectan tanto la sostenibilidad empresarial como el patrimonio colectivo.</p>
+    <p>Asimismo, la responsabilidad ética del contador implica ejercer un escepticismo profesional constante y mantener una postura crítica frente a posibles señales de fraude o corrupción. No basta con conocer las normas internacionales de información financiera y de auditoría; es imprescindible aplicarlas con rectitud y compromiso social. En última instancia, la ética protege el prestigio de la profesión, previene sanciones disciplinarias o penales para el contador y consolida a las organizaciones como agentes responsables que contribuyen al desarrollo económico transparente y sostenible del país.</p>
+  </div>
+</section>
+
+<!-- ===== PESTAÑA 2 ===== -->
+<section class="pn" id="p2" data-pn="main">
+  <span class="eyebrow">Portafolio individual</span>
+  <h2>Siara Hernández Romero</h2>
+  <p class="sub">Recorrido por las cuatro fases del curso.</p>
+  <nav class="tabs" data-scope="sub" aria-label="Fases"><span class="sl"></span>
+    <button class="pill on" data-go="f1">Fase 1</button><button class="pill" data-go="f2">Fase 2</button>
+    <button class="pill" data-go="f3">Fase 3</button><button class="pill" data-go="f4">Fase 4</button>
+  </nav>
+
+  <div class="pn on" id="f1" data-pn="sub"><div class="blk">
+    <h3>Cuadro comparativo – Reconocimiento sobre la ética (Fase 1)</h3>
+    <p style="margin-bottom:1.2rem">Diferenciación conceptual entre ética, moral, ética académica y ética profesional del contador público, estableciendo su impacto en la toma de decisiones y la confianza financiera desde la etapa formativa.</p>
+    <div class="mxc" id="m0"><div class="tabs"><span class="sl"></span></div><div class="mxw"></div></div>
+    <p style="margin-top:1.4rem"><a class="pill drive" href="#" target="_blank" rel="noopener">Ver actuvidades completas</a></p>
+  </div></div>
+
+  <div class="pn" id="f2" data-pn="sub">
+    <div class="blk"><h3>Mapa mental: Ley 43 de 1990</h3>
+      <p>Síntesis de la reglamentación de la profesión contable en Colombia: la fe pública, la Junta Central de Contadores, el Consejo Técnico de la Contaduría Pública y los 10 principios éticos que orientan el ejercicio profesional.</p>
+      <figure class="fig"><img src="imagen1.jpg" alt="Mapa mental sobre la Ley 43 de 1990" onerror="fail(this)"><figcaption>Mapa mental sobre la Ley 43 de 1990</figcaption><button class="pill" onclick="zoom(this)">Ver imagen</button></figure>
+    </div>
+    <div class="blk"><h3>Ley 43 de 1990 vs. Código de Ética IFAC / IESBA</h3>
+      <div class="mxc" id="m1"><div class="tabs"><span class="sl"></span></div><div class="mxw"></div></div>
+    </div>
+  </div>
+
+  <div class="pn" id="f3" data-pn="sub">
+    <div class="blk"><h3>Síntesis del ensayo: rol del contador público en las organizaciones</h3>
+      <div class="g3">
+        <div class="card"><h3>Ámbito empresarial</h3><p>Organiza registros contables, prepara estados financieros, fortalece el control interno y detecta diferencias operativas (como discrepancias de inventario o desviaciones presupuestales).</p></div>
+        <div class="card"><h3>Ámbito financiero</h3><p>Evalúa costos, presupuestos, flujo de efectivo y cuentas por cobrar/pagar para evitar decisiones basadas en datos incompletos, asegurando que no se oculten deudas ni se alteren ingresos.</p></div>
+        <div class="card"><h3>Consultoría y asesoría</h3><p>Orienta en gestión contable, tributaria y financiera (separación de gastos personales y empresariales, cálculo de costos reales), señalando riesgos sin ceder a presiones del cliente.</p></div>
+      </div></div>
+    <div class="blk"><h3>NIA 230, NIA 240 y NIA 260</h3>
+      <div class="mxc" id="m2"><div class="tabs"><span class="sl"></span></div><div class="mxw"></div></div>
+    </div>
+  </div>
+
+  <div class="pn" id="f4" data-pn="sub">
+    <div class="blk"><h3>Historieta: El Contador Público y el Desarrollo Sostenible</h3>
+      <figure class="fig"><img src="imagen2.jpg" alt="Historieta de 6 viñetas: El Contador Público y el Desarrollo Sostenible" onerror="fail(this)"><figcaption>Historieta ilustrada de 6 viñetas</figcaption><button class="pill" onclick="zoom(this)">Ver imagen</button></figure>
+      <details class="acc"><summary>Resumen de las 6 viñetas</summary><ol>
+        <li>El reto empresarial</li><li>Rol estratégico del contador</li><li>Eficiencia y control de gastos</li><li>Compromiso social y ambiental</li><li>Límite ético frente a gastos sin soporte</li><li>Visión de sostenibilidad</li></ol></details>
+    </div>
+    <div class="quote"><p>Considero que el buen gobierno corporativo es muy importante para el buen funcionamiento de las empresas, porque permite que sus decisiones se tomen con transparencia, responsabilidad y ética. El caso Odebrecht demuestra las graves consecuencias de la falta de supervisión; por ello, las empresas requieren directivos íntegros y normas claras para proteger su reputación y generar confianza en la sociedad.</p></div>
+  </div>
+</section>
+
+<!-- ===== PESTAÑA 3 ===== -->
+<section class="pn" id="p3" data-pn="main">
+  <span class="eyebrow">Caso Odebrecht</span>
+  <h2>Análisis del Estudio de Caso</h2>
+  <div class="blk"><h3>1. Resumen ejecutivo (Fase 2)</h3>
+    <div class="g3">
+      <div class="card"><div class="num">~US$788 millones</div><p>en sobornos en 12 países.</p></div>
+      <div class="card"><div class="num">~US$11 millones</div><p>en sobornos en Colombia entre 2009–2014, en Ruta del Sol II y el tramo Ocaña–Gamarra.</p></div>
+      <div class="card"><div class="num">+$514.000 millones COP</div><p>en detrimento patrimonial en Colombia.</p></div>
+    </div>
+    <p style="margin-top:1.2rem">El esquema se apoyó en contratos simulados para canalizar los pagos ilícitos, vulneró los principios de integridad y objetividad, y puso en evidencia fallas de escepticismo profesional en la auditoría.</p>
+  </div>
+  <div class="blk"><h3>2. Árbol de problemas – causas y efectos (Fase 3)</h3>
+    <figure class="fig"><img src="imagen3.jpg" alt="Árbol de problemas del caso Odebrecht" onerror="fail(this)"><figcaption>Árbol de problemas: causas y efectos del caso Odebrecht</figcaption><button class="pill" onclick="zoom(this)">Ver imagen</button></figure>
+    <div class="g3">
+      <div class="card"><h3>Raíces / Causas</h3><p>Búsqueda de ventajas indebidas, empresas fachada y controles débiles.</p></div>
+      <div class="card"><h3>Tronco / Problema central</h3><p>Pago sistemático de sobornos y ocultamiento financiero.</p></div>
+      <div class="card"><h3>Ramas / Consecuencias</h3><p>Pérdida de recursos públicos, deterioro institucional, sanciones legales y pérdida de credibilidad financiera.</p></div>
+    </div>
+  </div>
+  <div class="blk"><h3>3. Recomendaciones para prevenir el fraude y la corrupción (Fase 3)</h3>
+    <div class="g3">
+      <div class="card"><h3>Revisor Fiscal</h3><ul><li>Verificar soportes reales antes de aprobar operaciones.</li><li>Ejecutar conciliaciones bancarias periódicas.</li><li>Garantizar separación de funciones.</li><li>Reportar hallazgos oportunos con respaldo documental.</li></ul></div>
+      <div class="card"><h3>Asesor Financiero</h3><ul><li>Evaluar riesgos y justificación comercial de comisiones/intermediarios.</li><li>Monitorear presupuestos y desviaciones.</li><li>Aplicar debida diligencia a proveedores.</li><li>Declarar conflictos de interés.</li></ul></div>
+      <div class="card"><h3>Auditor</h3><ul><li>Diseñar pruebas ante señales de alerta (pagos atípicos al cierre o facturas duplicadas).</li><li>Documentar papeles de trabajo suficientes.</li><li>Mantener independencia y escepticismo profesional.</li><li>Impulsar canales confidenciales de denuncia sin represalias.</li></ul></div>
+    </div>
+  </div>
+  <div class="blk"><h3>4. Gobierno corporativo y sostenibilidad empresarial (Fase 4)</h3>
+    <p style="margin-bottom:1.2rem">El caso expone cinco dimensiones críticas: la normativa (Leyes 1474 de 2011 y 1778 de 2016), la ética empresarial, la alta gerencia, la responsabilidad contable y el gobierno corporativo.</p>
+    <div class="mxc" id="m3"><div class="tabs"><span class="sl"></span></div><div class="mxw"></div></div>
+  </div>
+</section>
+
+<!-- ===== PESTAÑA 4 ===== -->
+<section class="pn" id="p4" data-pn="main">
+  <span class="eyebrow">Prospectiva profesional</span>
+  <h2>Recomendaciones</h2>
+  <div class="blk"><h3>Actualización normativa continua: garantía de rigor técnico y confianza pública</h3>
+    <div class="prose">
+      <p>El entorno económico, tributario y regulatorio en el que operan las organizaciones evoluciona de manera constante, lo que convierte la actualización normativa en un deber ético y profesional ineludible para el contador público. Tanto la Ley 43 de 1990 como el Código de Ética de la IFAC establecen la competencia y diligencia profesional como principios rectores, exigiendo que el contador mantenga sus conocimientos al día en Normas Internacionales de Información Financiera (NIIF), Normas Internacionales de Auditoría (NIA), legislación tributaria y regulaciones contra el lavado de activos y la corrupción.</p>
+      <p>Ejercer la profesión con criterios desactualizados expone a las organizaciones a errores en la presentación de estados financieros, sanciones fiscales, pérdidas económicas y riesgos legales. Por el contrario, un contador público actualizado interpreta correctamente los cambios regulatorios, asesora con precisión a la alta dirección y fortalece los mecanismos de control interno. De este modo, la formación continua no solo eleva la calidad técnica del trabajo contable, sino que consolida al profesional como un actor clave en la transparencia financiera y el desarrollo económico sostenible.</p>
+    </div></div>
+  <div class="blk"><h3>Desafíos de la profesión contable en la era de la automatización y los datos</h3>
+    <div class="prose">
+      <p>La transformación digital ha reconfigurado profundamente el ejercicio de la Contaduría Pública, desplazando las tareas operativas y repetitivas hacia entornos automatizados y exigiendo al profesional un rol mucho más analítico y estratégico. Entre los principales retos tecnológicos se encuentra la adopción de herramientas de inteligencia artificial, automatización robótica de procesos (RPA), computación en la nube y analítica avanzada de datos (Big Data), tecnologías que permiten procesar grandes volúmenes de transacciones en tiempo real y detectar patrones atípicos con mayor precisión.</p>
+      <p>Sin embargo, esta evolución tecnológica conlleva desafíos críticos en materia de ciberseguridad, protección de datos y gobierno de la información financiera. Al gestionar sistemas contables interconectados y plataformas digitales, el contador público debe velar por la integridad, confidencialidad y trazabilidad de los registros electrónicos frente a riesgos como ataques informáticos, manipulación de bases de datos o fallas en los controles automatizados. Esto exige desarrollar competencias digitales sólidas para auditar algoritmos, validar la calidad de los datos de entrada y evaluar los riesgos tecnológicos asociados a los sistemas de información empresarial.</p>
+      <p>Finalmente, el mayor desafío consiste en equilibrar la eficiencia tecnológica con el juicio profesional y la ética. Ningún software o modelo de inteligencia artificial puede reemplazar la capacidad crítica, la independencia de criterio ni la responsabilidad moral del contador público al interpretar el contexto económico de una operación o al denunciar irregularidades. Por ello, el profesional contable debe asumir la innovación tecnológica como una aliada para fortalecer la transparencia y la auditoría preventiva, manteniendo siempre los principios éticos como guía de sus decisiones.</p>
+    </div></div>
+</section>
+
+</div></main>
+
+<!-- ===== FOOTER Y REFERENCIAS ===== -->
+<footer><div class="wrap">
+  <p>Autora: <b>Siara Hernández Romero</b> · Docente tutora: <b>Nery Judith Diaz Salazar</b> · Curso 106019 · UNAD · 2026</p>
+  <div class="row">
+    <a class="pill drive" href="#" target="_blank" rel="noopener">📂 Documentos</a>
+    <button class="pill" id="rb" aria-expanded="false" aria-controls="refs">Referencias</button>
+  </div>
+  <div id="refs">
+    <p class="ref">Baquero, V. J. (2020). <i>106019_OVI_Rol del contador público en las organizaciones</i> [Objeto virtual de información]. Repositorio Institucional UNAD. <a href="https://repository.unad.edu.co/handle/10596/38745">https://repository.unad.edu.co/handle/10596/38745</a></p>
+    <p class="ref">Baquero, V. J. (2020). <i>Principios básicos del contador público</i> [Objeto virtual de información]. Universidad Nacional Abierta y a Distancia. <a href="https://repository.unad.edu.co/handle/10596/38746">https://repository.unad.edu.co/handle/10596/38746</a></p>
+    <p class="ref">Baquero, V. J. (2020). <i>Responsabilidad social del contador público</i>. Universidad Nacional Abierta y a Distancia. <a href="https://repository.unad.edu.co/handle/10596/38744">https://repository.unad.edu.co/handle/10596/38744</a></p>
+    <p class="ref">Castiblanco, H. D., Nova, N., &amp; Serrato, A. D. (2019). Ética y fraude en las organizaciones. Una aproximación desde percepciones de estudiantes y profesores de Contaduría Pública. <i>Revista Colombiana de Contabilidad, 7</i>(14), 159–182. <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=7830987">https://dialnet.unirioja.es/servlet/articulo?codigo=7830987</a></p>
+    <p class="ref">Congreso de Colombia. (1990, 13 de diciembre). <i>Ley 43 de 1990, por la cual se adiciona la Ley 145 de 1960, reglamentaria de la profesión de contador público y se dictan otras disposiciones</i>.</p>
+    <p class="ref">Congreso de Colombia. (2011, 12 de julio). <i>Ley 1474 de 2011, por la cual se dictan normas orientadas a fortalecer los mecanismos de prevención, investigación y sanción de actos de corrupción y la efectividad del control de la gestión pública</i>.</p>
+    <p class="ref">Congreso de Colombia. (2016, 2 de febrero). <i>Ley 1778 de 2016, por la cual se dictan normas sobre la responsabilidad de las personas jurídicas por actos de corrupción transnacional</i>. <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=67542">https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=67542</a></p>
+    <p class="ref">De la Cruz López, N., Jerónimo Jiménez, D. M., López Rodríguez, W. B., &amp; Martínez Jiménez, R. M. (2022). Impacto de la auditoría como una herramienta de control, para el mejoramiento de la empresa. <i>Publicaciones e Investigación, 16</i>(1). <a href="https://doi.org/10.22490/25394088.5769">https://doi.org/10.22490/25394088.5769</a></p>
+    <p class="ref">Fiscalía General de la Nación. (2017, 25 de julio). <i>Comunicado de prensa: Valor de las coimas de la Ruta del Sol 2 ascenderían a más de $84.000 millones</i>. <a href="https://www.fiscalia.gov.co/colombia/wp-content/uploads/Comunicado-Formato-Fiscal%C3%ADa-25-07-2017.pdf">https://www.fiscalia.gov.co/colombia/wp-content/uploads/Comunicado-Formato-Fiscal%C3%ADa-25-07-2017.pdf</a></p>
+    <p class="ref">Guzmán Castaño, N. (2018). <i>Estudio de caso: Odebrecht</i> [Trabajo de grado, Universidad EAFIT]. Repositorio Institucional Universidad EAFIT.</p>
+    <p class="ref">Instituto Nacional de Contadores Públicos de Colombia. (2024). <i>NIA 230: Documentación de auditoría</i>. <a href="https://incp.org.co/revista-el-contador-publico/wp-content/uploads/2024/03/Guia-Revista-221.pdf">https://incp.org.co/revista-el-contador-publico/wp-content/uploads/2024/03/Guia-Revista-221.pdf</a></p>
+    <p class="ref">Instituto Nacional de Contadores Públicos de Colombia. (2024). <i>Responsabilidades del auditor en la auditoría de estados financieros con respecto al fraude: NIA 240</i>. <a href="https://incp.org.co/revista-el-contador-publico/wp-content/uploads/2024/06/Guia-NIA-240.pdf">https://incp.org.co/revista-el-contador-publico/wp-content/uploads/2024/06/Guia-NIA-240.pdf</a></p>
+    <p class="ref">International Ethics Standards Board for Accountants. (2018). <i>Código internacional de ética para profesionales de la contabilidad</i>. International Federation of Accountants. <a href="https://www.ifac.org/_flysystem/azure-private/publications/files/Final-Pronouncement-The-Restructured-Code-ES.pdf">https://www.ifac.org/_flysystem/azure-private/publications/files/Final-Pronouncement-The-Restructured-Code-ES.pdf</a></p>
+    <p class="ref">Junta Central de Contadores. (2011). <i>Resolución No. 208 del 7 de julio de 2011. Expediente disciplinario No. 2661</i>.</p>
+    <p class="ref">Pirela, W. (2023). Delito corporativo y la ética profesional del contador público en América Latina. <i>Revista Colombiana de Contabilidad, 11</i>(21), 1–23. <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=9183051">https://dialnet.unirioja.es/servlet/articulo?codigo=9183051</a></p>
+    <p class="ref">Suárez, M., &amp; García, A. (2023). Las competencias del contador público en relación a las necesidades actuales del mercado laboral. <i>Revistap, 2</i>(1). <a href="https://revistap.ejeutap.edu.co/index.php/utap/article/view/85">https://revistap.ejeutap.edu.co/index.php/utap/article/view/85</a></p>
+    <p class="ref">Superintendencia de Sociedades. (2021, 6 de julio). <i>Supersociedades impone multas a exadministradores de Odebrecht</i>. <a href="https://www.supersociedades.gov.co/es/web/guest/noticias-supersociedades/-/asset_publisher/atwl/content/supersociedades-impone-multas-a-exadministradores-de-odebrecht">https://www.supersociedades.gov.co/es/web/guest/noticias-supersociedades/-/asset_publisher/atwl/content/supersociedades-impone-multas-a-exadministradores-de-odebrecht</a></p>
+    <p class="ref">U.S. Department of Justice. (2016, December 21). <i>Odebrecht and Braskem plead guilty and agree to pay at least $3.5 billion in global criminal penalties to resolve largest foreign bribery case in history</i>. <a href="https://www.justice.gov/usao-edny/pr/odebrecht-and-braskem-plead-guilty-and-agree-pay-least-35-billion-global-criminal">https://www.justice.gov/usao-edny/pr/odebrecht-and-braskem-plead-guilty-and-agree-pay-least-35-billion-global-criminal</a></p>
+    <p class="ref">Vago, M., Rodríguez, J., &amp; Miliozzi, C. (2012). Experiencia de innovación pedagógica: actuación profesional del contador público independiente. <i>Escritos Contables y de Administración, 3</i>(2), 117–139. <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=5252242">https://dialnet.unirioja.es/servlet/articulo?codigo=5252242</a></p>
+  </div>
+</div></footer>
+
+<!-- Lightbox -->
+<div id="lb" onclick="this.classList.remove('on')" role="dialog" aria-label="Imagen ampliada"><img id="lbi" alt=""><button class="pill">✕ Cerrar</button></div>
+
+<script>
+/* ===== Utilidades ===== */
+const $=id=>document.getElementById(id);
+function pos(t){const a=t.querySelector('.pill.on'),s=t.querySelector('.sl');if(!a||!s||!a.offsetWidth)return;s.style.width=a.offsetWidth+'px';s.style.transform='translateX('+a.offsetLeft+'px)';
+  if(t.scrollWidth>t.clientWidth)t.scrollTo({left:a.offsetLeft-24,behavior:'smooth'})}
+function layout(){document.querySelectorAll('.tabs').forEach(pos)}
+addEventListener('resize',layout);addEventListener('load',layout);
+if(document.fonts)document.fonts.ready.then(layout);
+
+/* ===== Pestañas, subpestañas y filtros (delegación) ===== */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.tabs .pill');if(!b)return;
+  const t=b.parentElement;
+  t.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===b));
+  const g=b.dataset.go,sc=t.dataset.scope;
+  if(g)document.querySelectorAll('[data-pn="'+sc+'"]').forEach(p=>p.classList.toggle('on',p.id===g));
+  else if(t.onsel)t.onsel(b);
+  requestAnimationFrame(layout);
+  if(sc==='main')window.scrollTo({top:document.querySelector('.hero').offsetHeight*.6,behavior:'smooth'});
+});
+
+/* ===== Cuadros comparativos interactivos ===== */
+function mx(id,lab,heads,rows,mode){
+  const el=$(id),t=el.querySelector('.tabs'),w=el.querySelector('.mxw');
+  const opts=mode==='row'?rows.map(r=>r[0]):heads;
+  t.insertAdjacentHTML('beforeend','<button class="pill on">Todos</button>'+opts.map(o=>'<button class="pill">'+o+'</button>').join(''));
+  function draw(s){
+    const R=mode==='row'&&s?rows.filter(r=>r[0]===s):rows;
+    const C=heads.map((h,i)=>i).filter(i=>mode!=='col'||!s||heads[i]===s);
+    w.innerHTML='<table class="mx"><thead><tr><th>'+lab+'</th>'+C.map(i=>'<th>'+heads[i]+'</th>').join('')+'</tr></thead><tbody>'+
+      R.map(r=>'<tr><th>'+r[0]+'</th>'+C.map(i=>'<td data-l="'+heads[i]+'">'+r[1][i]+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }
+  t.onsel=b=>draw(b.textContent==='Todos'?null:b.textContent);
+  draw(null);
+}
+mx('m0','Criterio',['Ética','Moral','Ética académica','Ética y competencias profesionales del contador público'],[
+ ['Definición',['Reflexión sobre lo correcto e incorrecto y sobre cómo debemos actuar.','Conjunto de valores, normas y costumbres que orientan el comportamiento.','Principios y valores que orientan una conducta responsable en el ámbito educativo.','Principios, conocimientos y habilidades que permiten al contador ejercer correctamente su profesión.']],
+ ['Objetivo',['Orientar las acciones hacia el bien, la justicia y la responsabilidad.','Guiar el comportamiento según los valores y normas del entorno.','Promover honestidad, respeto y responsabilidad en las actividades académicas.','Garantizar un ejercicio profesional responsable, íntegro y competente.']],
+ ['Diferencias',['Analiza y reflexiona sobre las conductas.','Se relaciona con valores, normas y costumbres.','Se aplica principalmente al ámbito educativo.','Se enfoca en el ejercicio de la Contaduría Pública.']],
+ ['Relación con el contador público',['Ayuda a tomar decisiones correctas y responsables.','Influye en sus valores y decisiones personales.','Promueve una formación profesional honesta y responsable.','Orienta su actuación y fortalece la confianza en la información contable.']],
+ ['Ejemplo',['Corregir un error financiero aunque pueda afectar a la empresa.','Rechazar una propuesta para ocultar información por actuar con honestidad.','Realizar un trabajo propio y citar correctamente las fuentes.','Mantener la confidencialidad de la información financiera de un cliente.']]
+],'row');
+mx('m1','Aspecto',['Ley 43 de 1990 (Colombia)','Código de Ética IFAC / IESBA'],[
+ ['Ámbito de aplicación',['Colombia (independiente o vinculado a entidades públicas/privadas)','Global (organismos miembros de la IFAC con marco conceptual de amenazas y salvaguardas)']],
+ ['Objetivo',['Reglamentar la profesión contable en Colombia, fijar requisitos y definir deberes, derechos y principios','Establecer estándares éticos globales para orientar la conducta y fortalecer la confianza pública']],
+ ['Principios clave',['Integridad, objetividad, independencia, responsabilidad, confidencialidad, observancia normativa, competencia, difusión, respeto entre colegas y conducta ética (Art. 37)','Integridad, objetividad, competencia profesional y debido cuidado, confidencialidad y comportamiento profesional']],
+ ['Finalidad',['Proteger el interés general y mantener la confianza de la sociedad en la Contaduría Pública colombiana','Orientar al profesional para actuar en beneficio del interés público bajo estándares coherentes']]
+],'row');
+mx('m2','Aspecto',['NIA 230','NIA 240','NIA 260'],[
+ ['Tema',['Documentación','Fraude','Comunicación']],
+ ['Descripción',['Preparación y conservación de papeles de trabajo claros y suficientes.','Responsabilidad frente a riesgos de incorrección material por manipulación u ocultamiento.','Intercambio oportuno con los responsables del gobierno de la entidad.']],
+ ['Finalidad',['Dejar evidencia verificable de procedimientos y conclusiones.','Obtener seguridad razonable de estados financieros libres de fraude o error significativo.','Informar deficiencias relevantes y hallazgos críticos para supervisión efectiva.']],
+ ['Ejemplo',['Conservar conciliaciones, facturas revisadas y notas técnicas de respaldo.','Investigar pagos repetidos o sin soporte a un proveedor antes de concluir.','Reportar al comité de auditoría pagos sin soportes suficientes para su corrección.']]
+],'col');
+mx('m3','Dimensión',['Buenas prácticas','Fallas de gobernanza'],[
+ ['Control',['Control interno sólido','Falta de controles y supervisión']],
+ ['Dirección',['Responsabilidad directiva y rendición de cuentas','Abuso de poder e intereses personales']],
+ ['Ética',['Ética empresarial y transparencia','Corrupción y ocultamiento de información']],
+ ['Social y ambiental',['Protección laboral y cuidado ambiental','Malas condiciones laborales y daño ambiental']],
+ ['Reputación',['Confianza de inversionistas y sostenibilidad','Pérdida de credibilidad y riesgo de continuidad']]
+],'col');
+
+/* ===== Imágenes, Lightbox y referencias ===== */
+function fail(i){const d=document.createElement('div');d.className='miss';d.innerHTML='<b>Imagen pendiente</b><br>Aún no se encuentra <code>'+i.getAttribute('src')+'</code> junto al <code>index.html</code>.';i.replaceWith(d)}
+function zoom(b){const i=b.closest('figure').querySelector('img');if(!i)return;$('lbi').src=i.src;$('lbi').alt=i.alt;$('lb').classList.add('on')}
+document.addEventListener('click',e=>{if(e.target.matches('.fig img'))zoom(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
+$('rb').onclick=function(){const o=$('refs').classList.toggle('on');this.setAttribute('aria-expanded',o);if(o)$('refs').scrollIntoView({behavior:'smooth',block:'start'})};
+/* Un solo enlace de Drive: se copia del botón del hero a los demás */
+document.querySelectorAll('.drive').forEach(a=>a.href=$('driveMain').getAttribute('href'));
+</script>
+</body>
+</html>
